@@ -6,7 +6,8 @@
   "scripts": {
     "start": "node backend/server.js",
     "station": "node station/simulator/terminal.js",
-    "station2": "node station/simulator/terminal.js --id st03"
+    "station2": "node station/simulator/terminal.js --id st03",
+    "reset": "node backend/reset.js"
   },
   "author": "",
   "license": "UNLICENSED",

@@ -11,12 +11,14 @@
 <header class="top">
   <div class="brand"><span class="mark"></span>B.E.A.C.O.N. Dispatch</div>
   <div class="top-right">
+    <label class="me" title="Shown to the caller, e.g. &quot;Jordan from UCF dispatch has your alert&quot;">Dispatcher <input id="meName" maxlength="40" autocomplete="off"></label>
     <span id="openCount" class="count">0 open</span>
     <span id="conn" class="conn">Connecting…</span>
     <span id="clock" class="clock"></span>
-    <a class="station-link" href="/station" target="_blank" rel="noopener">Open station screen</a>
+    <a class="station-link" href="/station?id=st07" target="_blank" rel="noopener">Open station screen</a>
   </div>
 </header>
+<div id="warn" class="warn" hidden></div>
 
 <main class="layout">
   <aside class="col list">

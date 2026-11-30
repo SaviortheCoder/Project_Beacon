@@ -33,7 +33,7 @@
 
         <!-- HOME -->
         <div class="view v-home">
-          <div class="bar"><strong>B.E.A.C.O.N.</strong><span id="clock"></span><span id="sname"></span></div>
+          <div class="bar"><strong>B.E.A.C.O.N.</strong><span id="clock"></span><span><span id="sname"></span> · <span id="battHome"></span></span></div>
           <div class="home-grid">
             <button id="touchSos" class="sos" type="button">
               <span class="sos-big">EMERGENCY</span>
@@ -54,17 +54,32 @@
           <p class="small" id="attempt">Attempt 1</p>
         </div>
 
-        <!-- INCIDENT -->
+        <!-- INCIDENT: the stage text comes from the backend's `state` message, so it is always true -->
         <div class="view v-incident">
-          <div class="banner">Help is on the way</div>
+          <div id="stageBox" class="stage-box" data-stage="New">
+            <div class="stage-row">
+              <div>
+                <div id="stageHead" class="stage-head">Your alert reached UCF dispatch</div>
+                <div id="stageSub" class="stage-sub">Alerting a dispatcher now</div>
+              </div>
+              <div class="stage-side"><span id="elapsed" class="elapsed"></span><span id="battIn" class="batt"></span></div>
+            </div>
+            <div id="presenceLine" class="presence"></div>
+          </div>
+          <div id="fallback" class="fallback" hidden>If you can, also call <b>911</b>. Your alert stays first in line here.</div>
+          <div id="pressNote" class="press-note" hidden></div>
           <div id="talking" class="talking" hidden>Recording… release the red button to send</div>
+          <div id="question" class="question" hidden>
+            <p id="qText" class="q-text"></p>
+            <div id="qOpts" class="q-opts"></div>
+          </div>
           <div id="msgs" class="msgs"><p class="hint">Messages from the dispatcher will appear here.</p></div>
           <div class="replies">
             <button type="button" data-reply="I'm OK">I'm OK</button>
             <button type="button" data-reply="I need medical help">I need medical help</button>
             <button type="button" data-reply="I can't talk right now">I can't talk right now</button>
           </div>
-          <p class="hold">Hold the red button to talk</p>
+          <p class="hold">Press the red button again any time · Hold it to talk</p>
         </div>
 
         <!-- CLOSED -->
@@ -110,6 +125,8 @@
       <dt>Screen</dt><dd id="stScreen">off</dd>
       <dt>Link</dt><dd id="stLink">connecting</dd>
       <dt>Incident</dt><dd id="stInc">none</dd>
+      <dt>Stage</dt><dd id="stStage">none</dd>
+      <dt>Presses</dt><dd id="stPresses">0</dd>
       <dt>Battery</dt><dd id="stBatt">86%</dd>
     </dl>
 
